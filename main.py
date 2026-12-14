@@ -51,7 +51,7 @@ def ask_model(lead: dict) -> dict:
     """
     body = {
         "model": os.environ["OPENAI_MODEL"],
-        "max_tokens": 400,
+        "max_tokens": 1200,  # reasoning models spend ~200 of these before answering
         "messages": [
             {"role": "system", "content": SYSTEM},
             {"role": "user", "content": f"Profile:\n{ICP}\n\nCompany:\n{json.dumps(lead, default=str)}"},
