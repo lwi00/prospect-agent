@@ -1,0 +1,21 @@
+[deploy]
+name = "prospect-agent"
+port = 8000
+start = "uvicorn main:app --host 0.0.0.0 --port 8000"
+health = "/health"
+release = "python migrate.py"
+
+[db.default]
+provider = "managed"
+database = "prospects"
+
+[ai.default]
+provider = "gateway"
+model = "fast"
+
+[schedules.daily]
+cron = "0 7 * * 1-5"
+path = "/_agent/run/daily"
+
+[limits]
+ai_tokens_month = 200000
